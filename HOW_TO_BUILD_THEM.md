@@ -8,7 +8,7 @@
 
 - Take the following sequence as an example and save time as you go.
 
-> hifi-min > hifi-max / hifi-min > all-min / hifi-max > all-max | indie-min > indie-max | analog-eq-max > analog-mc-max
+> alternative-min > alternative-max | analog-eq-max > analog-mc-max | hifi-min > hifi-max / hifi-min > all-min / hifi-max > all-max | indie-min > indie-max
 
 - To set decimal values (Hz) ​​open and edit the `.json` file or set them in the plugin GUI.
 
@@ -267,7 +267,7 @@ Release Time
 :---:
 0.00 ms
 
-12. Add Reverberation. Set the following values:
+12. Add 1st Reverberation. Set the following values:
 
 Toggle this effect
 :---:
@@ -277,7 +277,17 @@ Room size|Decay time|Diffusion|High frequency damping|Bass cut|Treble cut|Dry|We
 :---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
 Large/smooth|0.60 s|1.00 %|17739.69 Hz|277.18 Hz|17739.69 Hz|-100.0 dB/-inf|0.0 dB
 
-13. Add Stereo Tools. Set the following values:
+13. Add 2nd Reverberation. Set the following values:
+
+Toggle this effect
+:---:
+Off
+
+Room size|Decay time|Pre delay|Diffusion|High frequency damping|Bass cut|Treble cut|Dry|Wet
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
+Large/smooth|0.60 s|20 ms|1.00 %|17739.69 Hz|277.18 Hz|17739.69 Hz|-6.0 dB|0.0 dB
+
+14. Add Stereo Tools. Set the following values:
 
 Toggle this effect
 :---:
@@ -287,7 +297,7 @@ Delay
 :---:
 20.00 ms
 
-14. Add Autogain. Set the following values:
+15. Add Autogain. Set the following values:
 
 Toggle this effect
 :---:
@@ -297,7 +307,7 @@ Target
 :---:
 -10.00 dB
 
-15. Add Limiter. Set the following values:
+16. Add Limiter. Set the following values:
 
 Automatic level
 :---:
@@ -307,30 +317,17 @@ Stereo Link|Al Attack|Al Release|Knee|Smooth
 :---:|:---:|:---:|:---:|:---:
 0.0 %|0.10 ms|1000.0 ms|12.00 dB|0.00 dB
 
-> indie
+> alternative
 
-2. Add 1st Multiband Compressor. Set the following values:
+2. Add Loudness. Set the following values:
 
-Sidechain boost
+Compensate
 :---:
-None
+Enable
 
-Band|Enable|Start|Bypass|Attack Time|Attack Threshold|Release Time|Ratio|Knee
-:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
-1|||Enable|||||
-2|Yes|138.59 Hz||0.00 ms|-60.00 dB|0.00 ms|1.50|0.0 dB
-3|Yes|4434.92 Hz|Enable|||||
-4|No||Enable|||||
-5|No||Enable|||||
-6|No||Enable|||||
-7|No||Enable|||||
-8|No||Enable|||||
-
-> Band # - Sidechain
-
-#|Reactivity
-:---:|:---:
-2|250.0 ms
+Mode|IIR approximation|Volume
+:---:|:---:|:---:
+IIR|Normal/Best|-24.0 dB
 
 > analog-eq-max
 
@@ -338,7 +335,7 @@ Band|Enable|Start|Bypass|Attack Time|Attack Threshold|Release Time|Ratio|Knee
 
 Mode|Bands
 :---:|:---:
-SPM|2
+Linear phase (SPM)|2
 
 #|Type|Mode|Slope|Frequency|Gain|Quality
 :---:|:---:|:---:|:---:|:---:|:---:|:---:
@@ -378,7 +375,7 @@ Off
 
 Mode|Bands|Split channels
 :---:|:---:|:---:
-SPM|1|Enable
+Linear phase (SPM)|1|Enable
 
 > Left
 
@@ -400,7 +397,7 @@ Off
 
 Mode|Bands|Split channels
 :---:|:---:|:---:
-SPM|5|Enable
+Linear phase (SPM)|5|Enable
 
 > Left
 
@@ -467,9 +464,34 @@ Release Time
 :---:
 0.00 ms
 
-6. Add Stereo Tools. Set the same values ​​as step 13.
+6. Add Stereo Tools. Set the same values ​​as step 14.
 
-7. Add Limiter. Set the same values ​​as step 15 to maximum latency.
+7. Add Limiter. Set the same values ​​as step 16 to maximum latency.
+
+> indie
+
+2. Add 1st Multiband Compressor. Set the following values:
+
+Sidechain boost
+:---:
+None
+
+Band|Enable|Start|Bypass|Attack Time|Attack Threshold|Release Time|Ratio|Knee
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
+1|||Enable|||||
+2|Yes|138.59 Hz||0.00 ms|-60.00 dB|0.00 ms|1.50|0.0 dB
+3|Yes|4434.92 Hz|Enable|||||
+4|No||Enable|||||
+5|No||Enable|||||
+6|No||Enable|||||
+7|No||Enable|||||
+8|No||Enable|||||
+
+> Band # - Sidechain
+
+#|Reactivity
+:---:|:---:
+2|250.0 ms
 
 ### HIGHER QUALITY = HIGHER LATENCY 💎️
 
@@ -479,16 +501,22 @@ To achieve higher quality in exchange for noticeable latency, follow these steps
 
 X|Mode
 :---:|:---:
-Equalizer|SPM
+Equalizer|Linear phase (SPM)
 Filter|(MT)
 
-2. Select Filter. Set the following values:
+2. Select Loudness. Set the following values:
+
+Mode|FFT size
+:---:|:---:
+FFT|4096/16384
+
+3. Select Filter. Set the following values:
 
 Filter mode|Equalizer mode
 :---:|:---:
-(MT)|SPM
+(MT)|Linear phase (SPM)
 
-3. Select 1st / 2nd Multiband Compressor. Set the following values:
+4. Select 1st / 2nd Multiband Compressor. Set the following values:
 
 Operating mode
 :---:
@@ -500,13 +528,13 @@ Linear phase
 :---:|:---:
 X|20.0 ms
 
-4. Select Compressor. Set the following values:
+5. Select Compressor. Set the following values:
 
 Lookahead
 :---:
 20.000 ms
 
-5. Select Limiter. Set the following values:
+6. Select Limiter. Set the following values:
 
 Limiter Attack|Limiter Release|Lookahead
 :---:|:---:|:---:
@@ -574,7 +602,7 @@ Off
 
 Mode|Bands|Split channels
 :---:|:---:|:---:
-SPM|5|Enable
+Linear phase (SPM)|5|Enable
 
 > Left
 
@@ -601,20 +629,6 @@ X. Add Level Meter. Set the following values:
 Toggle this effect
 :---:
 Off
-
-X. Add Loudness. Set the following values:
-
-Mode|IIR approximation|Volume
-:---:|:---:|:---:
-IIR|Normal/Best|-24.0 dB
-
-> max
-
-Mode|FFT size
-:---:|:---:
-FFT|4096/16384
-
-Manual: [LSP Loudness Compensator Stereo](https://lsp-plug.in/?page=manuals&section=loud_comp_stereo)
 
 X. Add Reverberation. Set the following values:
 
