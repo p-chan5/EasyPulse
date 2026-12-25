@@ -2,10 +2,11 @@
 
 ## WHAT'S INSIDE 🎁️
 
-16 configuration files divided into two categories:
+18 configuration files divided into two categories:
 
 Classic: with `min` and `max` latency versions.
 
+- alternative
 - classical
 - edm
 - hifi
@@ -36,7 +37,7 @@ Do they sound amazing? Then support us with a ⭐️ and don't miss any updates!
 
 Centers the signal via `Feed` | `Cutoff` sets the limit of frequencies that it affects.
 
-### 1ST EQUALIZER | MULTIBAND COMPRESSOR 🎲️
+### 1ST EQUALIZER | 1ST MULTIBAND COMPRESSOR | LOUDNESS 🎲️
 
 They attenuate the input signal, giving space to the mix.
 
@@ -68,9 +69,9 @@ Increases the dynamic range of bass, mids and treble.
 
 Increases the dynamic range of the signal.
 
-### REVERBERATION ⛰️
+### 1ST / 2ND REVERBERATION ⛰️
 
-Creates a bedroom. Choose the `Room size` | Increase or decrease the `Decay time` | Choose between 0.00, 0.50 or 1.00 % `Diffusion`
+They create a wet and dry/wet (mixed) room.
 
 ### DELAY | STEREO TOOLS 👥️
 
@@ -88,21 +89,23 @@ They prevent the signal from exceeding 0.00 dB and becoming distorted | `Thresho
 
 ### ACCURATE REVERB 🔍️
 
-To achieve creative results, you can set the `Pre delay` to 20 ms or more, the `Bass cut` to 196.00, 233.08 or 277.18 Hz, the `High frequency damping/Treble cut` to 12543.85, 14917.24 or 17739.69 Hz and the `Dry/Wet` controls to -6.0, -3.0, 0.0, 3.0 or 6.0 dB
+To achieve creative results, you can change the `Room size` and/or increase/decrease the `Decay time/Pre delay` and/or set the `Diffusion` to 0.00, 0.50 or 1.00 %, the `Bass cut` to 196.00, 233.08 or 277.18 Hz, the `High frequency damping/Treble cut` to 12543.85, 14917.24 or 17739.69 Hz and/or the `Dry/Wet` to -6.0, -3.0, 0.0, 3.0 or 6.0 dB
 
 ### BASS TREATMENT 🩺️
 
 It's hard to find a perfect setup for every user, although it is possible to make some adjustments to customize its behavior:
 
+- Load alternative-min/max > Select Loudness > Change the `Contour` and/or reduce the `Volume`
+
 - Load analog-eq-max, edm-min/max or hifi-min/max > Open the 1st Equalizer Band 1 options > Change the `Frequency` and/or reduce the `Gain` and/or change the `Mode` to BWC (BT)/(MT) as appropriate.
 
 - Select Bass Enhancer > Blend the harmonics (3rd - harsh / 2nd - soft) and/or set the `Amount` to -6.00, -3.00, 0.00, 3.00 or 6.00 dB and/or the `Floor` to 29.14, 58.27 or 116.54 Hz
 
-- Select 1st/2nd Multiband Compressor > Edit Band 1 options (Bypass/Compression mode/Attack Threshold/Release Time/Ratio/Reactivity) and/or Band 2 Frequency (Start).
+- Select 1st/2nd Multiband Compressor > Edit Band 1 options (Bypass/Compression mode/Attack Threshold/Release Time/Ratio/Reactivity) and/or Band 2 Frequency Range (Start).
 
 ### DOWNWARD / UPWARD COMPRESSION 📈️
 
-To achieve different styles, you can set the `Attack Threshold` to 0.00, -12.00, -24.00, -36.00, -48.00 or -60.00 dB, the `Release Time` to 0.00, 100.00, 200.00, 300.00, 400.00 or 500.00 ms, the `Ratio` to 1.20, 1.50, 2.00, 3.00 or 6.00 and the `Reactivity` to 10.0, 25.0, 50.0, 125.0 or 250.0 ms
+To achieve different styles, you can set the `Attack Threshold` to 0.00, -12.00, -24.00, -36.00, -48.00 or -60.00 dB, the `Release Time` to 0.00, 100.00, 200.00, 300.00, 400.00 or 500.00 ms, the `Ratio` to 1.20, 1.50, 2.00, 3.00 or 6.00 and/or the `Reactivity` to 10.0, 25.0, 50.0, 125.0 or 250.0 ms
 
 ### DYNAMICS LOSS 🦴️
 
@@ -164,6 +167,10 @@ Since we **DON'T** support older versions, it's vital that you have the current 
 
 - [LSP Parametric Equalizer x32 LeftRight](https://lsp-plug.in/?page=manuals&section=para_equalizer_x32_lr)
 
+### Loudness
+
+- [LSP Loudness Compensator Stereo](https://lsp-plug.in/?page=manuals&section=loud_comp_stereo)
+
 ### Bass Enhancer
 
 - [Calf Bass Enhancer](https://calf-studio-gear.org/doc/Bass%20Enhancer.html)
@@ -206,4 +213,4 @@ Since we **DON'T** support older versions, it's vital that you have the current 
 
 ### Maximizer
 
-- [zam-plugins](https://www.zamaudio.com/?p=976)
+- [zam-plugins](https://zamaudio.com/976/)
